@@ -18,6 +18,13 @@
  */
 package com.l2jserver.cli.command;
 
+import java.io.IOException;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
+import com.l2jserver.cli.L2JServerCLI;
+
 import picocli.CommandLine.Command;
 
 /**
@@ -27,10 +34,22 @@ import picocli.CommandLine.Command;
  */
 @Command(name = "build", aliases = "b")
 public class BuildCommand extends AbstractCommand {
-	
-	@Override
-	public void run() {
-		// TODO(Zoey76): Implement.
-		System.out.println("Building");
-	}
+    
+    private static final Logger LOG = LoggerFactory.getLogger(BuildCommand.class);
+
+    @Override
+    public void run() {
+        try {
+            System.out.println("Building L2J Loginserver");
+            Runtime.getRuntime().exec(L2JServerCLI.DEFAULT_LOGIN_SOURCE_DIR + "/mvnw install -DskipTests");
+
+            System.out.println("Building L2J Gameserver");
+            Runtime.getRuntime().exec(L2JServerCLI.DEFAULT_LOGIN_SOURCE_DIR + "/mvnw install -DskipTests");
+
+            System.out.println("Building L2J DataPack");
+            Runtime.getRuntime().exec(L2JServerCLI.DEFAULT_DATAPACK_SOURCE_DIR + "/mvnw compile -DskipTests");
+        } catch (IOException e) {
+            LOG.error("Unable to build the code!", e);
+        }
+    }
 }
