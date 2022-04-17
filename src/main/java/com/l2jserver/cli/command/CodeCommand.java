@@ -62,7 +62,7 @@ public class CodeCommand extends AbstractCommand {
 	@Option(names = "--game-directory", defaultValue = DEFAULT_GAME_DIR, description = "Game directory")
 	private File gameDirectory = new File(DEFAULT_GAME_DIR);
 	@Option(names = "--datapack-directory", defaultValue = DEFAULT_DATAPACK_DIR, description = "DataPack directory")
-	private File datapackDirectory = new File("/l2j/git/l2j_datapack");
+	private File datapackDirectory = new File(DEFAULT_DATAPACK_DIR);
 	
 	@Option(names = "--clone", defaultValue = "ALL", description = "Clone ALL|LOGIN|GAME|DATAPACK")
 	private CloneType cloneType = CloneType.ALL;
@@ -84,7 +84,7 @@ public class CodeCommand extends AbstractCommand {
 				}
 				case LOGIN: {
                     LOG.info("Cloning L2J Loginserver");
-                    cloneRepository(gameRepository, gameDirectory);
+                    cloneRepository(loginRepository, loginDirectory);
                     break;
 				}
 				case GAME: {
