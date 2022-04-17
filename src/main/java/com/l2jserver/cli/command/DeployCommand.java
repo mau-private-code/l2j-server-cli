@@ -1,5 +1,5 @@
 /*
- * Copyright © 2019 L2J Server
+ * Copyright © 2019-2022 L2J Server
  *
  * This file is part of L2J Server.
  *
@@ -18,6 +18,19 @@
  */
 package com.l2jserver.cli.command;
 
+import java.net.URI;
+import java.nio.file.FileSystem;
+import java.nio.file.FileSystems;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
+import java.util.HashMap;
+import java.util.Map;
+
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 import picocli.CommandLine.Command;
 
 /**
@@ -27,10 +40,84 @@ import picocli.CommandLine.Command;
  */
 @Command(name = "deploy", aliases = "d")
 public class DeployCommand extends AbstractCommand {
+	private static final Logger LOG = LoggerFactory.getLogger(DeployCommand.class);
 	
 	@Override
 	public void run() {
-		// TODO(Zoey76): Implement.
-		System.out.println("Deploying");
+		try {
+			LOG.info("Deploying L2J Loginserver");
+			processArtifact(Paths.get(DEFAULT_LOGIN_SOURCE_DIR), Paths.get(DEFAULT_LOGIN_DEPLOY_DIR));
+			
+			LOG.info("Deploying L2J Gameserver");
+			processArtifact(Paths.get(DEFAULT_GAME_SOURCE_DIR), Paths.get(DEFAULT_GAME_DEPLOY_DIR));
+			
+			LOG.info("Deploying L2J DataPack");
+			processArtifact(Paths.get(DEFAULT_DATAPACK_SOURCE_DIR), Paths.get(DEFAULT_GAME_DEPLOY_DIR));
+		} catch (Exception e) {
+			LOG.error("Unable to deploy components!", e);
+		}
+	}
+
+	public void processArtifact(Path srcDirPath, Path dstDirPath) throws Exception {
+		Files.list(Paths.get(srcDirPath.toString(), "target")).forEach(p->{
+			if (!p.toString().endsWith(".zip")) {
+				return;
+			}
+			
+			LOG.info("Processing zip file {}", p.toString());
+
+			try {
+				processZip(p, dstDirPath);
+			} catch (Exception e) {
+				LOG.error("Unable to process zip file!", e);
+			}
+		});
+	}
+	
+	public void processZip(Path zipFilePath, Path dstDirPath) throws Exception {
+		Map<String, String> env = new HashMap<>();
+		env.put("create", "true");
+		URI uri = URI.create("jar:file:" + zipFilePath.toAbsolutePath().toUri().getPath());
+		try (FileSystem zipFs = FileSystems.newFileSystem(uri, env)) {
+			// mkdirs if not exists
+			if (!Files.exists(dstDirPath)) {
+				dstDirPath.toFile().mkdirs();
+			}
+
+			for (Path p : zipFs.getRootDirectories()) {
+				processZipEntry(p, dstDirPath);
+			}
+		}
+	}
+	
+	public void processZipEntry(Path zipFsPath, Path dstDirPath) throws Exception {
+		if (Files.isDirectory(zipFsPath)) {
+			LOG.info("Process directory {}", zipFsPath.toString());
+			Files.list(zipFsPath).forEach(p->{
+				try {
+					processZipEntry(p, dstDirPath);
+				} catch (Exception e) {
+					LOG.info("Unable to unzip {}!", p, e);
+				}
+			});
+		} else if (Files.isRegularFile(zipFsPath)) {
+			checkZipSlip(dstDirPath, zipFsPath);
+
+			Path outFilePath = Paths.get(dstDirPath.toString(), zipFsPath.toString());
+			Path parentDirPath = outFilePath.getParent();
+			if (!Files.exists(parentDirPath)) {
+				parentDirPath.toFile().mkdirs();
+			}
+
+			Files.copy(zipFsPath, Paths.get(dstDirPath.toString(), zipFsPath.toString()), StandardCopyOption.REPLACE_EXISTING);
+		}
+	}
+
+	public static void checkZipSlip(Path dstDirPath, Path zipFsPath) throws Exception {
+		Path dstFilePath = Paths.get(dstDirPath.toString(), zipFsPath.toString());
+
+		if (!dstFilePath.toAbsolutePath().startsWith(dstDirPath.toAbsolutePath())) {
+			throw new Exception("ZipSlipAttack detected: " + zipFsPath.toString());
+		}
 	}
 }

@@ -1,5 +1,5 @@
 /*
- * Copyright © 2019 L2J Server
+ * Copyright © 2019-2022 L2J Server
  *
  * This file is part of L2J Server.
  *
@@ -28,7 +28,18 @@ import java.io.IOException;
  */
 public abstract class AbstractCommand implements Runnable {
 	protected static final String YES = "y";
-	
+
+	protected static final String DEFAULT_LOGIN_REPO = "https://bitbucket.org/l2jserver/l2j-server-login.git";
+	protected static final String DEFAULT_GAME_REPO = "https://bitbucket.org/l2jserver/l2j-server-game.git";
+	protected static final String DEFAULT_DATAPACK_REPO = "https://bitbucket.org/l2jserver/l2j-server-datapack.git";
+
+	protected static final String DEFAULT_LOGIN_SOURCE_DIR = "./l2j/git/l2j-server-login";
+	protected static final String DEFAULT_GAME_SOURCE_DIR = "./l2j/git/l2j-server-game";
+	protected static final String DEFAULT_DATAPACK_SOURCE_DIR = "./l2j/git/l2j-server-datapack";
+
+	protected static final String DEFAULT_LOGIN_DEPLOY_DIR = "./l2j/deploy/login";
+	protected static final String DEFAULT_GAME_DEPLOY_DIR = "./l2j/deploy/game";
+
 	protected static final FilterInputStream FILTER_INPUT_STREAM = new FilterInputStream(System.in) {
 		@Override
 		public void close() throws IOException {

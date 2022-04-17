@@ -52,11 +52,6 @@ import picocli.CommandLine.Command;
 	ConfigurationEditorGUICommand.class
 })
 public class L2JServerCLI implements Callable<Void> {
-	
-    public static final String DEFAULT_LOGIN_SOURCE_DIR = "./l2j/git/l2j-server-login";
-    public static final String DEFAULT_GAME_SOURCE_DIR = "./l2j/git/l2j-server-game";
-    public static final String DEFAULT_DATAPACK_SOURCE_DIR = "./l2j/git/l2j-server-datapack";
-
 	@Override
 	public Void call() {
 		System.out.println("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");

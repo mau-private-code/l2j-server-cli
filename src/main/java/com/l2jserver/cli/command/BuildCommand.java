@@ -30,8 +30,6 @@ import org.apache.maven.shared.invoker.MavenInvocationException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
-import com.l2jserver.cli.L2JServerCLI;
-
 import picocli.CommandLine.Command;
 
 /**
@@ -42,38 +40,38 @@ import picocli.CommandLine.Command;
 @Command(name = "build", aliases = "b")
 public class BuildCommand extends AbstractCommand {
 
-    private static final Logger LOG = LoggerFactory.getLogger(BuildCommand.class);
+	private static final Logger LOG = LoggerFactory.getLogger(BuildCommand.class);
 
-    @Override
-    public void run() {
-        try {
-            boolean isWindows = System.getProperty("os.name").toLowerCase().startsWith("windows");
+	@Override
+	public void run() {
+		try {
+			boolean isWindows = System.getProperty("os.name").toLowerCase().startsWith("windows");
 
-            Properties properties = new Properties();
-            properties.setProperty("skipTests", "true");
+			Properties properties = new Properties();
+			properties.setProperty("skipTests", "true");
 
-            System.out.println("Building L2J Loginserver");
-            executeMavenWrapper("install", L2JServerCLI.DEFAULT_LOGIN_SOURCE_DIR, properties, isWindows);
+			System.out.println("Building L2J Loginserver");
+			executeMavenWrapper("install", DEFAULT_LOGIN_SOURCE_DIR, properties, isWindows);
 
-            System.out.println("Building L2J Gameserver");
-            executeMavenWrapper("install", L2JServerCLI.DEFAULT_GAME_SOURCE_DIR, properties, isWindows);
+			System.out.println("Building L2J Gameserver");
+			executeMavenWrapper("install", DEFAULT_GAME_SOURCE_DIR, properties, isWindows);
 
-            System.out.println("Building L2J DataPack");
-            executeMavenWrapper("compile", L2JServerCLI.DEFAULT_DATAPACK_SOURCE_DIR, properties, isWindows);
-        } catch (Exception e) {
-            LOG.error("Unable to build the code!", e);
-        }
-    }
+			System.out.println("Building L2J DataPack");
+			executeMavenWrapper("install", DEFAULT_DATAPACK_SOURCE_DIR, properties, isWindows);
+		} catch (Exception e) {
+			LOG.error("Unable to build the code!", e);
+		}
+	}
 
-    private final void executeMavenWrapper(String goal, String sourceDir, Properties properties, boolean isWindows)
-            throws MavenInvocationException {
-        InvocationRequest request = new DefaultInvocationRequest();
-        request.setPomFile(new File(sourceDir + "/pom.xml"));
-        request.setGoals(Collections.singletonList("install"));
-        request.setProperties(properties);
-        Invoker invoker = new DefaultInvoker();
-        invoker.setMavenHome(new File(sourceDir));
-        invoker.setMavenExecutable(new File("mvnw" + (isWindows ? ".cmd" : "")));
-        invoker.execute(request);
-    }
+	private final void executeMavenWrapper(String goal, String sourceDir, Properties properties, boolean isWindows)
+	        throws MavenInvocationException {
+		InvocationRequest request = new DefaultInvocationRequest();
+		request.setPomFile(new File(sourceDir + "/pom.xml"));
+		request.setGoals(Collections.singletonList("install"));
+		request.setProperties(properties);
+		Invoker invoker = new DefaultInvoker();
+		invoker.setMavenHome(new File(sourceDir));
+		invoker.setMavenExecutable(new File("mvnw" + (isWindows ? ".cmd" : "")));
+		invoker.execute(request);
+	}
 }
