@@ -51,12 +51,12 @@ public class DeployCommand extends AbstractCommand {
 	@Option(names = {"--datapack-source-directory", "-dpsrc"}, defaultValue = DEFAULT_DATAPACK_SOURCE_DIR, description = "DataPack directory")
 	private String datapackSourceDirectory = DEFAULT_DATAPACK_SOURCE_DIR;
 
-	@Option(names = {"--login-deploy-directory", "-lsdepl"}, defaultValue = DEFAULT_LOGIN_SOURCE_DIR, description = "Login directory")
-	private String loginDeployDirectory = DEFAULT_LOGIN_SOURCE_DIR;
-	@Option(names = {"--game-deploy-directory", "-gsdepl"}, defaultValue = DEFAULT_GAME_SOURCE_DIR, description = "Game directory")
-	private String gameDeployDirectory = DEFAULT_GAME_SOURCE_DIR;
-	@Option(names = {"--datapack-deploy-directory", "-dpdepl"}, defaultValue = DEFAULT_DATAPACK_SOURCE_DIR, description = "DataPack directory")
-	private String datapackDeployDirectory = DEFAULT_DATAPACK_SOURCE_DIR;
+	@Option(names = {"--login-deploy-directory", "-lsdepl"}, defaultValue = DEFAULT_LOGIN_DEPLOY_DIR, description = "Login directory")
+	private String loginDeployDirectory = DEFAULT_LOGIN_DEPLOY_DIR;
+	@Option(names = {"--game-deploy-directory", "-gsdepl"}, defaultValue = DEFAULT_GAME_DEPLOY_DIR, description = "Game directory")
+	private String gameDeployDirectory = DEFAULT_GAME_DEPLOY_DIR;
+	@Option(names = {"--datapack-deploy-directory", "-dpdepl"}, defaultValue = DEFAULT_DATAPACK_DEPLOY_DIR, description = "DataPack directory")
+	private String datapackDeployDirectory = DEFAULT_DATAPACK_DEPLOY_DIR;
 	
 	@Override
 	public void run() {

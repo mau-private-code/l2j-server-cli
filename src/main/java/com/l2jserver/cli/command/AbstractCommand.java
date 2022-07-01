@@ -39,6 +39,7 @@ public abstract class AbstractCommand implements Runnable {
 
 	protected static final String DEFAULT_LOGIN_DEPLOY_DIR = "./l2j/deploy/login";
 	protected static final String DEFAULT_GAME_DEPLOY_DIR = "./l2j/deploy/game";
+	protected static final String DEFAULT_DATAPACK_DEPLOY_DIR = DEFAULT_GAME_DEPLOY_DIR;
 
 	protected static final FilterInputStream FILTER_INPUT_STREAM = new FilterInputStream(System.in) {
 		@Override
