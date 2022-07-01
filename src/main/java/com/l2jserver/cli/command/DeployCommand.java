@@ -32,6 +32,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import picocli.CommandLine.Command;
+import picocli.CommandLine.Option;
 
 /**
  * Deploy command.
@@ -42,25 +43,39 @@ import picocli.CommandLine.Command;
 @Command(name = "deploy", aliases = "d")
 public class DeployCommand extends AbstractCommand {
 	private static final Logger LOG = LoggerFactory.getLogger(DeployCommand.class);
+
+	@Option(names = {"--login-source-directory", "-lssrc"}, defaultValue = DEFAULT_LOGIN_SOURCE_DIR, description = "Login directory")
+	private String loginSourceDirectory = DEFAULT_LOGIN_SOURCE_DIR;
+	@Option(names = {"--game-source-directory", "-gssrc"}, defaultValue = DEFAULT_GAME_SOURCE_DIR, description = "Game directory")
+	private String gameSourceDirectory = DEFAULT_GAME_SOURCE_DIR;
+	@Option(names = {"--datapack-source-directory", "-dpsrc"}, defaultValue = DEFAULT_DATAPACK_SOURCE_DIR, description = "DataPack directory")
+	private String datapackSourceDirectory = DEFAULT_DATAPACK_SOURCE_DIR;
+
+	@Option(names = {"--login-deploy-directory", "-lsdepl"}, defaultValue = DEFAULT_LOGIN_SOURCE_DIR, description = "Login directory")
+	private String loginDeployDirectory = DEFAULT_LOGIN_SOURCE_DIR;
+	@Option(names = {"--game-deploy-directory", "-gsdepl"}, defaultValue = DEFAULT_GAME_SOURCE_DIR, description = "Game directory")
+	private String gameDeployDirectory = DEFAULT_GAME_SOURCE_DIR;
+	@Option(names = {"--datapack-deploy-directory", "-dpdepl"}, defaultValue = DEFAULT_DATAPACK_SOURCE_DIR, description = "DataPack directory")
+	private String datapackDeployDirectory = DEFAULT_DATAPACK_SOURCE_DIR;
 	
 	@Override
 	public void run() {
 		try {
 			LOG.info("Deploying L2J Loginserver");
-			processArtifact(Paths.get(DEFAULT_LOGIN_SOURCE_DIR), Paths.get(DEFAULT_LOGIN_DEPLOY_DIR));
+			processArtifact(loginSourceDirectory, loginDeployDirectory);
 			
 			LOG.info("Deploying L2J Gameserver");
-			processArtifact(Paths.get(DEFAULT_GAME_SOURCE_DIR), Paths.get(DEFAULT_GAME_DEPLOY_DIR));
+			processArtifact(gameSourceDirectory, gameDeployDirectory);
 			
 			LOG.info("Deploying L2J DataPack");
-			processArtifact(Paths.get(DEFAULT_DATAPACK_SOURCE_DIR), Paths.get(DEFAULT_GAME_DEPLOY_DIR));
+			processArtifact(datapackSourceDirectory, datapackDeployDirectory);
 		} catch (Exception e) {
 			LOG.error("Unable to deploy components!", e);
 		}
 	}
 
-	public void processArtifact(Path srcDirPath, Path dstDirPath) throws Exception {
-		Files.list(Paths.get(srcDirPath.toString(), "target")).forEach(p->{
+	public void processArtifact(String srcDirPath, String dstDirPathStr) throws Exception {
+		Files.list(Paths.get(srcDirPath, "target")).forEach(p->{
 			if (!p.toString().endsWith(".zip")) {
 				return;
 			}
@@ -68,7 +83,7 @@ public class DeployCommand extends AbstractCommand {
 			LOG.info("Processing zip file {}", p.toString());
 
 			try {
-				processZip(p, dstDirPath);
+				processZip(p, Path.of(dstDirPathStr));
 			} catch (Exception e) {
 				LOG.error("Unable to process zip file!", e);
 			}

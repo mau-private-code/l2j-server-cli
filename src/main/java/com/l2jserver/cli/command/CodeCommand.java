@@ -43,19 +43,19 @@ public class CodeCommand extends AbstractCommand {
 
 	private static final LoggerProgressMonitor LOGGER_PROGRESS_MONITOR = new LoggerProgressMonitor(LOG);
 
-	@Option(names = "--login-repository", defaultValue = DEFAULT_LOGIN_REPO, description = "Login repository")
+	@Option(names = {"--login-repository", "-lsrepo"}, defaultValue = DEFAULT_LOGIN_REPO, description = "Login repository")
 	private String loginRepository = DEFAULT_LOGIN_REPO;
-	@Option(names = "--game-repository", defaultValue = DEFAULT_GAME_REPO, description = "Game repository")
+	@Option(names = {"--game-repository", "-gsrepo"}, defaultValue = DEFAULT_GAME_REPO, description = "Game repository")
 	private String gameRepository = DEFAULT_GAME_REPO;
-	@Option(names = "--datapack-repository", defaultValue = DEFAULT_DATAPACK_REPO, description = "Datapack repository")
+	@Option(names = {"--datapack-repository", "-dprepo"}, defaultValue = DEFAULT_DATAPACK_REPO, description = "Datapack repository")
 	private String datapackRepository = DEFAULT_DATAPACK_REPO;
 
-	@Option(names = "--login-directory", defaultValue = DEFAULT_LOGIN_SOURCE_DIR, description = "Login directory")
-	private File loginDirectory = new File(DEFAULT_LOGIN_SOURCE_DIR);
-	@Option(names = "--game-directory", defaultValue = DEFAULT_GAME_SOURCE_DIR, description = "Game directory")
-	private File gameDirectory = new File(DEFAULT_GAME_SOURCE_DIR);
-	@Option(names = "--datapack-directory", defaultValue = DEFAULT_DATAPACK_SOURCE_DIR, description = "DataPack directory")
-	private File datapackDirectory = new File(DEFAULT_DATAPACK_SOURCE_DIR);
+	@Option(names = {"--login-directory", "-lsdir"}, defaultValue = DEFAULT_LOGIN_SOURCE_DIR, description = "Login directory")
+	private String loginDirectory = DEFAULT_LOGIN_SOURCE_DIR;
+	@Option(names = {"--game-directory", "-gsdir"}, defaultValue = DEFAULT_GAME_SOURCE_DIR, description = "Game directory")
+	private String gameDirectory = DEFAULT_GAME_SOURCE_DIR;
+	@Option(names = {"--datapack-directory", "-dpdir"}, defaultValue = DEFAULT_DATAPACK_SOURCE_DIR, description = "DataPack directory")
+	private String datapackDirectory = DEFAULT_DATAPACK_SOURCE_DIR;
 
 	@Option(names = "--clone", defaultValue = "ALL", description = "Clone ALL|LOGIN|GAME|DATAPACK")
 	private CloneType cloneType = CloneType.ALL;
@@ -96,8 +96,9 @@ public class CodeCommand extends AbstractCommand {
 		}
 	}
 
-	private void cloneRepository(String repository, File directory) {
+	private void cloneRepository(String repository, String directoryStr) {
 		try {
+			File directory = new File(directoryStr);
 			if (directory.exists()) {
 				Git.open(directory).pull();
 			} else {

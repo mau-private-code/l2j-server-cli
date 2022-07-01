@@ -24,8 +24,8 @@ package com.l2jserver.cli.model;
  * @version 1.0.0
  */
 public enum CloneType {
-    ALL,
-    LOGIN,
+	ALL,
+	LOGIN,
 	GAME,
 	DATAPACK
 }
