@@ -38,11 +38,11 @@ import picocli.CommandLine.Option;
  */
 @Command(name = "code", aliases = "c")
 public class CodeCommand extends AbstractCommand {
-
+	
 	private static final Logger LOG = LoggerFactory.getLogger(CodeCommand.class);
-
+	
 	private static final LoggerProgressMonitor LOGGER_PROGRESS_MONITOR = new LoggerProgressMonitor(LOG);
-
+	
 	@Option(names = {"--login-repository", "-lsrepo"}, defaultValue = DEFAULT_LOGIN_REPO, description = "Login repository")
 	private String loginRepository = DEFAULT_LOGIN_REPO;
 	@Option(names = {"--game-repository", "-gsrepo"}, defaultValue = DEFAULT_GAME_REPO, description = "Game repository")
@@ -56,46 +56,46 @@ public class CodeCommand extends AbstractCommand {
 	private String gameDirectory = DEFAULT_GAME_SOURCE_DIR;
 	@Option(names = {"--datapack-directory", "-dpdir"}, defaultValue = DEFAULT_DATAPACK_SOURCE_DIR, description = "DataPack directory")
 	private String datapackDirectory = DEFAULT_DATAPACK_SOURCE_DIR;
-
+	
 	@Option(names = "--clone", defaultValue = "ALL", description = "Clone ALL|LOGIN|GAME|DATAPACK")
 	private CloneType cloneType = CloneType.ALL;
-
+	
 	@Override
 	public void run() {
 		try {
 			switch (cloneType) {
-			case ALL: {
-				LOG.info("Cloning L2J Loginserver");
-				cloneRepository(loginRepository, loginDirectory);
-
-				LOG.info("Cloning L2J Gameserver");
-				cloneRepository(gameRepository, gameDirectory);
-
-				LOG.info("Cloning L2J DataPack");
-				cloneRepository(datapackRepository, datapackDirectory);
-				break;
-			}
-			case LOGIN: {
-				LOG.info("Cloning L2J Loginserver");
-				cloneRepository(loginRepository, loginDirectory);
-				break;
-			}
-			case GAME: {
-				LOG.info("Cloning L2J Gameserver");
-				cloneRepository(gameRepository, gameDirectory);
-				break;
-			}
-			case DATAPACK: {
-				LOG.info("Cloning L2J DataPack");
-				cloneRepository(datapackRepository, datapackDirectory);
-				break;
-			}
+				case ALL: {
+					LOG.info("Cloning L2J Loginserver");
+					cloneRepository(loginRepository, loginDirectory);
+					
+					LOG.info("Cloning L2J Gameserver");
+					cloneRepository(gameRepository, gameDirectory);
+					
+					LOG.info("Cloning L2J DataPack");
+					cloneRepository(datapackRepository, datapackDirectory);
+					break;
+				}
+				case LOGIN: {
+					LOG.info("Cloning L2J Loginserver");
+					cloneRepository(loginRepository, loginDirectory);
+					break;
+				}
+				case GAME: {
+					LOG.info("Cloning L2J Gameserver");
+					cloneRepository(gameRepository, gameDirectory);
+					break;
+				}
+				case DATAPACK: {
+					LOG.info("Cloning L2J DataPack");
+					cloneRepository(datapackRepository, datapackDirectory);
+					break;
+				}
 			}
 		} catch (Exception ex) {
 			LOG.error("Unable to get the code!", ex);
 		}
 	}
-
+	
 	private void cloneRepository(String repository, String directoryStr) {
 		try {
 			File directory = new File(directoryStr);

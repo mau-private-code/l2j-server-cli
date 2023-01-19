@@ -40,44 +40,43 @@ import picocli.CommandLine.Option;
  */
 @Command(name = "build", aliases = "b")
 public class BuildCommand extends AbstractCommand {
-
+	
 	private static final Logger LOG = LoggerFactory.getLogger(BuildCommand.class);
-
+	
 	@Option(names = {"--login-directory", "-lsdir"}, defaultValue = DEFAULT_LOGIN_SOURCE_DIR, description = "Login directory")
 	private String loginDirectory = DEFAULT_LOGIN_SOURCE_DIR;
 	@Option(names = {"--game-directory", "-gsdir"}, defaultValue = DEFAULT_GAME_SOURCE_DIR, description = "Game directory")
 	private String gameDirectory = DEFAULT_GAME_SOURCE_DIR;
 	@Option(names = {"--datapack-directory", "-dpdir"}, defaultValue = DEFAULT_DATAPACK_SOURCE_DIR, description = "DataPack directory")
 	private String datapackDirectory = DEFAULT_DATAPACK_SOURCE_DIR;
-	
+
 	@Option(names = {"--skip-tests", "-st"}, defaultValue = "true", description = "Skip Tests")
 	private boolean skipTests = true;
-
+	
 	@Override
 	public void run() {
 		try {
 			boolean isWindows = System.getProperty("os.name").toLowerCase().startsWith("windows");
-
+			
 			Properties properties = new Properties();
 			if (skipTests) {
 				properties.setProperty("skipTests", "true");
 			}
-
+			
 			System.out.println("Building L2J Loginserver");
 			executeMavenWrapper("install", loginDirectory, properties, isWindows);
-
+			
 			System.out.println("Building L2J Gameserver");
 			executeMavenWrapper("install", gameDirectory, properties, isWindows);
-
+			
 			System.out.println("Building L2J DataPack");
 			executeMavenWrapper("install", datapackDirectory, properties, isWindows);
 		} catch (Exception e) {
 			LOG.error("Unable to build the code!", e);
 		}
 	}
-
-	private final void executeMavenWrapper(String goal, String sourceDir, Properties properties, boolean isWindows)
-	        throws Exception {
+	
+	private final void executeMavenWrapper(String goal, String sourceDir, Properties properties, boolean isWindows) throws Exception {
 		String mavenExecutableName = "mvnw" + (isWindows ? ".cmd" : "");
 		File mavenExecutableFile = new File(sourceDir, mavenExecutableName).getAbsoluteFile();
 		mavenExecutableFile.setExecutable(true);

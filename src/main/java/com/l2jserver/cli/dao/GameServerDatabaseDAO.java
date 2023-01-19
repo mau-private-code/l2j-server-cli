@@ -26,7 +26,7 @@ import com.l2jserver.cli.config.Configuration;
  * @version 1.0.0
  */
 public class GameServerDatabaseDAO extends AbstractDatabaseDAO {
-
+	
 	public GameServerDatabaseDAO() {
 		super(Configuration.gameServer());
 	}

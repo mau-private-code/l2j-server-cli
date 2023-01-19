@@ -3,32 +3,32 @@
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>com.l2jserver</groupId>
 	<artifactId>l2j-server-cli</artifactId>
-	<version>1.0.7</version>
+	<version>1.1.0</version>
 	<name>L2J Server Command Line</name>
 	<properties>
-		<maven.compiler.source>14</maven.compiler.source>
-		<maven.compiler.target>14</maven.compiler.target>
+		<maven.compiler.source>17</maven.compiler.source>
+		<maven.compiler.target>17</maven.compiler.target>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<!-- Dependencies -->
-		<picocli.version>4.5.0</picocli.version>
-		<jgit.version>5.8.1.202007141445-r</jgit.version>
+		<picocli.version>4.7.0</picocli.version>
+		<jgit.version>6.4.0.202211300538-r</jgit.version>
 		<slf4j.version>1.7.30</slf4j.version>
-		<log4j.version>2.13.3</log4j.version>
-		<mysql-connector-java.version>8.0.21</mysql-connector-java.version>
-		<mariadb-java-client.version>2.6.2</mariadb-java-client.version>
-		<mssql-jdbc.version>8.4.0.jre14</mssql-jdbc.version>
-		<postgresql.version>42.2.15</postgresql.version>
-		<hsqldb.version>2.5.1</hsqldb.version>
+		<log4j.version>2.19.0</log4j.version>
+		<mysql-connector-j.version>8.0.32</mysql-connector-j.version>
+		<mariadb-java-client.version>3.1.1</mariadb-java-client.version>
+		<mssql-jdbc.version>11.2.3.jre17</mssql-jdbc.version>
+		<postgresql.version>42.5.1</postgresql.version>
+		<hsqldb.version>2.7.1</hsqldb.version>
 		<h2.version>1.4.200</h2.version>
-		<derbyclient.version>10.15.2.0</derbyclient.version>
+		<derbyclient.version>10.16.1.1</derbyclient.version>
 		<asciitable.version>0.3.2</asciitable.version>
 		<owner.version>1.0.12</owner.version>
 		<l2j-server-commons.version>2.6.3.0</l2j-server-commons.version>
 		<maven-invoker.version>3.2.0</maven-invoker.version>
 		<!-- Plugins -->
-		<maven-dependency-plugin.version>3.1.2</maven-dependency-plugin.version>
-		<maven-jar-plugin.version>3.2.0</maven-jar-plugin.version>
-		<maven-assembly-plugin.version>3.3.0</maven-assembly-plugin.version>
+		<maven-dependency-plugin.version>3.5.0</maven-dependency-plugin.version>
+		<maven-jar-plugin.version>3.3.0</maven-jar-plugin.version>
+		<maven-assembly-plugin.version>3.4.2</maven-assembly-plugin.version>
 	</properties>
 	<repositories>
 		<repository>
@@ -64,9 +64,9 @@
 		</dependency>
 		<!-- Database -->
 		<dependency>
-			<groupId>mysql</groupId>
-			<artifactId>mysql-connector-java</artifactId>
-			<version>${mysql-connector-java.version}</version>
+			<groupId>com.mysql</groupId>
+			<artifactId>mysql-connector-j</artifactId>
+			<version>${mysql-connector-j.version}</version>
 		</dependency>
 		<dependency>
 			<groupId>org.mariadb.jdbc</groupId>
@@ -110,10 +110,10 @@
 			<version>${owner.version}</version>
 		</dependency>
 		<dependency>
-            <groupId>org.apache.maven.shared</groupId>
-            <artifactId>maven-invoker</artifactId>
-            <version>${maven-invoker.version}</version>
-        </dependency>
+			<groupId>org.apache.maven.shared</groupId>
+			<artifactId>maven-invoker</artifactId>
+			<version>${maven-invoker.version}</version>
+		</dependency>
 	</dependencies>
 	<build>
 		<plugins>
@@ -135,7 +135,7 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-assembly-plugin</artifactId>
-				<version>${maven-assembly-plugin.version}</version><!--$NO-MVN-MAN-VER$-->
+				<version>${maven-assembly-plugin.version}</version> <!--$NO-MVN-MAN-VER$-->
 				<executions>
 					<execution>
 						<phase>package</phase>
