@@ -51,9 +51,9 @@ class AbstractDAO {
 	private final String database;
 	
 	AbstractDAO(ServerConfiguration server) {
-		this.database = server.getDatabaseName();
+		database = server.getDatabaseName();
 		
-		this.connectionFactory = ConnectionFactory.builder() //
+		connectionFactory = ConnectionFactory.builder() //
 			.withDatabaseName(server.getDatabaseName()) //
 			.withUrl(server.getDatabaseURL()) //
 			.withUser(server.getDatabaseUser()) //
@@ -158,7 +158,7 @@ class AbstractDAO {
 							}
 							if (!dset.getString(4).isEmpty()) {
 								if (!keys.containsKey(dset.getString(4))) {
-									keys.put(dset.getString(4), new ArrayList<String>());
+									keys.put(dset.getString(4), new ArrayList<>());
 								}
 								keys.get(dset.getString(4)).add(dset.getString(1));
 							}

@@ -177,11 +177,10 @@ public class ConfigUserInterface extends JFrame implements ActionListener {
 			cons.gridy = 0;
 			cons.weighty = 0;
 			for (ConfigComment cc : cf.getConfigProperties()) {
-				if (!(cc instanceof ConfigProperty)) {
+				if (!(cc instanceof ConfigProperty cp)) {
 					continue;
 				}
 				
-				ConfigProperty cp = (ConfigProperty) cc;
 				cons.gridx = 0;
 				
 				JLabel keyLabel = new JLabel(cp.getDisplayName() + ':', new ImageIcon(getClass().getResource(IMAGE_PATH + "help.png")), SwingConstants.LEFT);
@@ -491,7 +490,7 @@ public class ConfigUserInterface extends JFrame implements ActionListener {
 		}
 	}
 	
-	public static enum ValueType {
+	public enum ValueType {
 		BOOLEAN(Boolean.class),
 		DOUBLE(Double.class),
 		INTEGER(Integer.class),
@@ -500,7 +499,7 @@ public class ConfigUserInterface extends JFrame implements ActionListener {
 		
 		private final Class<?> _type;
 		
-		private ValueType(Class<?> type) {
+		ValueType(Class<?> type) {
 			_type = type;
 		}
 		

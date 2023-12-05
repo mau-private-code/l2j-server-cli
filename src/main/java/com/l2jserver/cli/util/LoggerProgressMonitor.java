@@ -18,6 +18,8 @@
  */
 package com.l2jserver.cli.util;
 
+import java.time.Duration;
+
 import org.eclipse.jgit.lib.BatchingProgressMonitor;
 import org.slf4j.Logger;
 
@@ -34,14 +36,14 @@ public class LoggerProgressMonitor extends BatchingProgressMonitor {
 	}
 	
 	@Override
-	protected void onUpdate(String taskName, int workCurr) {
+	protected void onUpdate(String taskName, int workCurr, Duration duration) {
 		final var s = new StringBuilder();
 		format(s, taskName, workCurr);
 		send(s);
 	}
 	
 	@Override
-	protected void onEndTask(String taskName, int workCurr) {
+	protected void onEndTask(String taskName, int workCurr, Duration duration) {
 		final var s = new StringBuilder();
 		format(s, taskName, workCurr);
 		s.append("\n");
@@ -59,16 +61,16 @@ public class LoggerProgressMonitor extends BatchingProgressMonitor {
 	}
 	
 	@Override
-	protected void onUpdate(String taskName, int cmp, int totalWork, int pcnt) {
+	protected void onUpdate(String taskName, int workCurr, int workTotal, int percentDone, Duration duration) {
 		final var s = new StringBuilder();
-		format(s, taskName, cmp, totalWork, pcnt);
+		format(s, taskName, workCurr, workTotal, percentDone);
 		send(s);
 	}
 	
 	@Override
-	protected void onEndTask(String taskName, int cmp, int totalWork, int pcnt) {
+	protected void onEndTask(String taskName, int workCurr, int workTotal, int percentDone, Duration duration) {
 		final var s = new StringBuilder();
-		format(s, taskName, cmp, totalWork, pcnt);
+		format(s, taskName, workCurr, workTotal, percentDone);
 		s.append("\n");
 		send(s);
 	}
@@ -77,18 +79,21 @@ public class LoggerProgressMonitor extends BatchingProgressMonitor {
 		s.append("\r");
 		s.append(taskName);
 		s.append(": ");
-		while (s.length() < 25)
+		while (s.length() < 25) {
 			s.append(' ');
+		}
 		
 		String endStr = String.valueOf(totalWork);
 		StringBuilder curStr = new StringBuilder(String.valueOf(cmp));
 		while (curStr.length() < endStr.length()) {
 			curStr.insert(0, " ");
 		}
-		if (pcnt < 100)
+		if (pcnt < 100) {
 			s.append(' ');
-		if (pcnt < 10)
+		}
+		if (pcnt < 10) {
 			s.append(' ');
+		}
 		s.append(pcnt);
 		s.append("% (");
 		s.append(curStr);

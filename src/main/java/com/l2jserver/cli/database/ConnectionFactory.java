@@ -37,11 +37,11 @@ public class ConnectionFactory {
 	private final Properties properties = new Properties();
 	
 	private ConnectionFactory(Builder builder) {
-		this.url = builder.url;
-		this.databaseName = builder.databaseName;
-		this.properties.setProperty("user", builder.user);
-		this.properties.setProperty("password", builder.password);
-		this.properties.putAll(DatabaseType.getType(builder.url).getParameters());
+		url = builder.url;
+		databaseName = builder.databaseName;
+		properties.setProperty("user", builder.user);
+		properties.setProperty("password", builder.password);
+		properties.putAll(DatabaseType.getType(builder.url).getParameters());
 	}
 	
 	public Connection getPlainConnection() {

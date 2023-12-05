@@ -52,11 +52,11 @@ public enum DatabaseType {
 	
 	Properties properties;
 	
-	private DatabaseType(String name, String jdbcPrefix, boolean supported) {
+	DatabaseType(String name, String jdbcPrefix, boolean supported) {
 		this.name = name;
 		this.jdbcPrefix = jdbcPrefix;
 		this.supported = supported;
-		this.properties = new Properties();
+		properties = new Properties();
 	}
 	
 	public Properties getParameters() {
@@ -65,7 +65,7 @@ public enum DatabaseType {
 	
 	public static DatabaseType getType(String url) {
 		for (DatabaseType databaseType : DatabaseType.values()) {
-			if (url != null && url.startsWith("jdbc:" + databaseType.jdbcPrefix)) {
+			if ((url != null) && url.startsWith("jdbc:" + databaseType.jdbcPrefix)) {
 				return databaseType;
 			}
 		}

@@ -54,7 +54,7 @@ public class AccountUpdateCommand extends AbstractCommand {
 	public void run() {
 		System.out.println("Updating account " + username + " (" + accessLevel + ")");
 		
-		if (password != null && accessLevel != null) {
+		if ((password != null) && (accessLevel != null)) {
 			final var createdUpdated = AccountDAO.getInstance().upsert(username, password, accessLevel);
 			if (createdUpdated) {
 				System.out.println("Account " + username + " has been created or updated.");

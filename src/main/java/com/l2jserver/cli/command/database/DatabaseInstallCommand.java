@@ -115,17 +115,16 @@ public class DatabaseInstallCommand extends AbstractCommand {
 	}
 	
 	private AbstractDatabaseDAO databaseDAO() {
-		switch (serverType) {
-			case GAME: {
+		return switch (serverType) {
+			case GAME -> {
 				overrideConfigs(Configuration.gameServer());
-				return new GameServerDatabaseDAO();
+				yield new GameServerDatabaseDAO();
 			}
-			default:
-			case LOGIN: {
+			case LOGIN -> {
 				overrideConfigs(Configuration.loginServer());
-				return new LoginServerDatabaseDAO();
+				yield new LoginServerDatabaseDAO();
 			}
-		}
+		};
 	}
 	
 	private void overrideConfigs(Mutable databaseConfiguration) {
