@@ -43,7 +43,7 @@ public abstract class AbstractCommand implements Runnable {
 	
 	protected static final FilterInputStream FILTER_INPUT_STREAM = new FilterInputStream(System.in) {
 		@Override
-		public void close() throws IOException {
+		public void close() {
 			// Do not close it.
 		}
 	};
