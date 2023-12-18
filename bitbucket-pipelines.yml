@@ -6,7 +6,7 @@ pipelines:
          caches:
          - maven
          script:
-         - /bin/sh mvnw install
+         - /bin/sh mvnw clean install
          artifacts:
          - target/*.zip
    -  step:
