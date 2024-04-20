@@ -19,7 +19,6 @@
 package com.l2jserver.cli.command;
 
 import java.io.FilterInputStream;
-import java.io.IOException;
 
 /**
  * Abstract command.
