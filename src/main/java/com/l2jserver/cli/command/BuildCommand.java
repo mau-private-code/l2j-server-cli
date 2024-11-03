@@ -19,7 +19,6 @@
 package com.l2jserver.cli.command;
 
 import java.io.File;
-import java.util.Collections;
 import java.util.Properties;
 
 import org.apache.maven.shared.invoker.DefaultInvocationRequest;
@@ -95,7 +94,7 @@ public class BuildCommand extends AbstractCommand {
 		
 		InvocationRequest request = new DefaultInvocationRequest();
 		request.setPomFile(new File(sourceDir, "pom.xml"));
-		request.setGoals(Collections.singletonList(goal));
+		request.addArg(goal);
 		request.setProperties(properties);
 		Invoker invoker = new DefaultInvoker();
 		invoker.setMavenHome(new File(sourceDir));
