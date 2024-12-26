@@ -87,7 +87,7 @@ public class BuildCommand extends AbstractCommand {
 		}
 	}
 	
-	private final void executeMavenWrapper(String goal, String sourceDir, Properties properties, boolean isWindows) throws Exception {
+	private void executeMavenWrapper(String goal, String sourceDir, Properties properties, boolean isWindows) throws Exception {
 		String mavenExecutableName = "mvnw" + (isWindows ? ".cmd" : "");
 		File mavenExecutableFile = new File(sourceDir, mavenExecutableName).getAbsoluteFile();
 		mavenExecutableFile.setExecutable(true);

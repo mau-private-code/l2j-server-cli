@@ -44,13 +44,13 @@ public enum DatabaseType {
 	ORACLE("Oracle Database", "oracle", false),
 	DERBY("Apache Derby", "derby", false);
 	
-	String name;
+	final String name;
 	
-	String jdbcPrefix;
+	final String jdbcPrefix;
 	
-	boolean supported;
+	final boolean supported;
 	
-	Properties properties;
+	final Properties properties;
 	
 	DatabaseType(String name, String jdbcPrefix, boolean supported) {
 		this.name = name;

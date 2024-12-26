@@ -4,7 +4,7 @@
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>com.l2jserver</groupId>
 	<artifactId>l2j-server-cli</artifactId>
-	<version>1.2.3</version>
+	<version>1.2.4</version>
 	<name>L2J Server Command Line</name>
 	<properties>
 		<maven.compiler.source>21</maven.compiler.source>
@@ -15,10 +15,10 @@
 		<asciitable.version>0.3.2</asciitable.version>
 		<derbyclient.version>10.17.1.0</derbyclient.version>
 		<h2.version>2.3.232</h2.version>
-		<jgit.version>7.0.0.202409031743-r</jgit.version>
-		<hsqldb.version>2.7.3</hsqldb.version>
-		<log4j.version>2.24.1</log4j.version>
-		<mariadb-java-client.version>3.5.0</mariadb-java-client.version>
+		<hsqldb.version>2.7.4</hsqldb.version>
+		<jgit.version>7.1.0.202411261347-r</jgit.version>
+		<log4j.version>2.24.3</log4j.version>
+		<mariadb-java-client.version>3.5.1</mariadb-java-client.version>
 		<maven-invoker.version>3.3.0</maven-invoker.version>
 		<mssql-jdbc.version>12.8.1.jre11</mssql-jdbc.version>
 		<mysql-connector-j.version>9.1.0</mysql-connector-j.version>
@@ -26,14 +26,11 @@
 		<picocli.version>4.7.6</picocli.version>
 		<postgresql.version>42.7.4</postgresql.version>
 		<slf4j.version>2.0.16</slf4j.version>
-		<!-- L2J -->
-		<l2j-server-commons.version>2.6.8.0</l2j-server-commons.version>
 		<!-- Plugins -->
 		<dependency-check-maven.level>8</dependency-check-maven.level>
-		<dependency-check-maven.version>10.0.4</dependency-check-maven.version>
+		<dependency-check-maven.version>11.1.1</dependency-check-maven.version>
 		<maven-assembly-plugin.version>3.7.1</maven-assembly-plugin.version>
 		<maven-compiler-plugin.version>3.13.0</maven-compiler-plugin.version>
-		<maven-dependency-plugin.version>3.8.1</maven-dependency-plugin.version>
 		<maven-jar-plugin.version>3.4.2</maven-jar-plugin.version>
 	</properties>
 	<repositories>
@@ -144,7 +141,7 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-assembly-plugin</artifactId>
-				<version>${maven-assembly-plugin.version}</version> <!--$NO-MVN-MAN-VER$-->
+				<version>${maven-assembly-plugin.version}</version>
 				<executions>
 					<execution>
 						<phase>package</phase>

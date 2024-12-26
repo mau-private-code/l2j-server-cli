@@ -42,10 +42,10 @@ public class AccountDAO extends AbstractDAO {
 	private static final String UPDATE_ACCOUNT_LEVEL = "UPDATE accounts SET accessLevel = ? WHERE login = ?";
 	
 	private static final String[] SELECT_ACCOUNTS = { //
-		"SELECT login, accessLevel FROM accounts ORDER BY login ASC", //
-		"SELECT login, accessLevel FROM accounts WHERE accessLevel < 0 ORDER BY login ASC", //
-		"SELECT login, accessLevel FROM accounts WHERE accessLevel > 0 ORDER BY login ASC", //
-		"SELECT login, accessLevel FROM accounts WHERE accessLevel = 0 ORDER BY login ASC" //
+		"SELECT login, accessLevel FROM accounts ORDER BY login", //
+		"SELECT login, accessLevel FROM accounts WHERE accessLevel < 0 ORDER BY login", //
+		"SELECT login, accessLevel FROM accounts WHERE accessLevel > 0 ORDER BY login", //
+		"SELECT login, accessLevel FROM accounts WHERE accessLevel = 0 ORDER BY login" //
 	};
 	
 	private static final String ALGORITHM = "SHA";
@@ -71,10 +71,10 @@ public class AccountDAO extends AbstractDAO {
 		return false;
 	}
 	
-	public boolean changeAccountLevel(String username, int accesslevel) {
+	public boolean changeAccountLevel(String username, int accessLevel) {
 		try (var con = getConnection(); //
 			var ps = con.prepareStatement(UPDATE_ACCOUNT_LEVEL)) {
-			ps.setInt(1, accesslevel);
+			ps.setInt(1, accessLevel);
 			ps.setString(2, username);
 			return ps.executeUpdate() > 0;
 		} catch (Exception ex) {

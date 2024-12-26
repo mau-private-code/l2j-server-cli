@@ -94,7 +94,7 @@ class AbstractDAO {
 				
 				line = line.trim();
 				if (!line.isEmpty()) {
-					sb.append(line).append(System.getProperty("line.separator"));
+					sb.append(line).append(System.lineSeparator());
 				}
 				
 				if (line.endsWith(";")) {
