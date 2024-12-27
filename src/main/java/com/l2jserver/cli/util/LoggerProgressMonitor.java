@@ -83,8 +83,8 @@ public class LoggerProgressMonitor extends BatchingProgressMonitor {
 			s.append(' ');
 		}
 		
-		String endStr = String.valueOf(totalWork);
-		StringBuilder curStr = new StringBuilder(String.valueOf(cmp));
+		var endStr = String.valueOf(totalWork);
+		var curStr = new StringBuilder(String.valueOf(cmp));
 		while (curStr.length() < endStr.length()) {
 			curStr.insert(0, " ");
 		}

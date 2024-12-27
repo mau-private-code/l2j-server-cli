@@ -116,7 +116,7 @@ public class CodeCommand extends AbstractCommand {
 	
 	private void cloneRepository(String repository, String directoryStr) {
 		try {
-			File directory = new File(directoryStr);
+			final var directory = new File(directoryStr);
 			if (directory.exists()) {
 				Git.open(directory).pull();
 			} else {

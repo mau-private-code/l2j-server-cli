@@ -23,8 +23,6 @@ import java.util.Properties;
 
 import org.apache.maven.shared.invoker.DefaultInvocationRequest;
 import org.apache.maven.shared.invoker.DefaultInvoker;
-import org.apache.maven.shared.invoker.InvocationRequest;
-import org.apache.maven.shared.invoker.Invoker;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
@@ -67,9 +65,8 @@ public class BuildCommand extends AbstractCommand {
 	@Override
 	public void run() {
 		try {
-			boolean isWindows = System.getProperty("os.name").toLowerCase().startsWith("windows");
-			
-			Properties properties = new Properties();
+			final var isWindows = System.getProperty("os.name").toLowerCase().startsWith("windows");
+			final var properties = new Properties();
 			if (skipTests) {
 				properties.setProperty("skipTests", "true");
 			}
@@ -88,15 +85,15 @@ public class BuildCommand extends AbstractCommand {
 	}
 	
 	private void executeMavenWrapper(String goal, String sourceDir, Properties properties, boolean isWindows) throws Exception {
-		String mavenExecutableName = "mvnw" + (isWindows ? ".cmd" : "");
-		File mavenExecutableFile = new File(sourceDir, mavenExecutableName).getAbsoluteFile();
+		final var mavenExecutableName = "mvnw" + (isWindows ? ".cmd" : "");
+		final var mavenExecutableFile = new File(sourceDir, mavenExecutableName).getAbsoluteFile();
 		mavenExecutableFile.setExecutable(true);
 		
-		InvocationRequest request = new DefaultInvocationRequest();
+		final var request = new DefaultInvocationRequest();
 		request.setPomFile(new File(sourceDir, "pom.xml"));
 		request.addArg(goal);
 		request.setProperties(properties);
-		Invoker invoker = new DefaultInvoker();
+		final var invoker = new DefaultInvoker();
 		invoker.setMavenHome(new File(sourceDir));
 		invoker.setMavenExecutable(mavenExecutableFile);
 		invoker.execute(request);

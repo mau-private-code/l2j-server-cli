@@ -19,14 +19,12 @@
 package com.l2jserver.cli.command;
 
 import java.net.URI;
-import java.nio.file.FileSystem;
 import java.nio.file.FileSystems;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.util.HashMap;
-import java.util.Map;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -109,16 +107,16 @@ public class DeployCommand extends AbstractCommand {
 	}
 	
 	public void processZip(Path zipFilePath, Path dstDirPath) throws Exception {
-		Map<String, String> env = new HashMap<>();
+		final var env = new HashMap<String, String>();
 		env.put("create", "true");
-		URI uri = URI.create("jar:file:" + zipFilePath.toAbsolutePath().toUri().getPath());
-		try (FileSystem zipFs = FileSystems.newFileSystem(uri, env)) {
+		final var uri = URI.create("jar:file:" + zipFilePath.toAbsolutePath().toUri().getPath());
+		try (var zipFs = FileSystems.newFileSystem(uri, env)) {
 			// mkdirs if not exists
 			if (!Files.exists(dstDirPath)) {
 				dstDirPath.toFile().mkdirs();
 			}
 			
-			for (Path p : zipFs.getRootDirectories()) {
+			for (var p : zipFs.getRootDirectories()) {
 				processZipEntry(p, dstDirPath);
 			}
 		}
@@ -137,8 +135,8 @@ public class DeployCommand extends AbstractCommand {
 		} else if (Files.isRegularFile(zipFsPath)) {
 			checkZipSlip(dstDirPath, zipFsPath);
 			
-			Path outFilePath = Paths.get(dstDirPath.toString(), zipFsPath.toString());
-			Path parentDirPath = outFilePath.getParent();
+			final var outFilePath = Paths.get(dstDirPath.toString(), zipFsPath.toString());
+			final var parentDirPath = outFilePath.getParent();
 			if (!Files.exists(parentDirPath)) {
 				parentDirPath.toFile().mkdirs();
 			}
@@ -148,7 +146,7 @@ public class DeployCommand extends AbstractCommand {
 	}
 	
 	public static void checkZipSlip(Path dstDirPath, Path zipFsPath) throws Exception {
-		Path dstFilePath = Paths.get(dstDirPath.toString(), zipFsPath.toString());
+		final var dstFilePath = Paths.get(dstDirPath.toString(), zipFsPath.toString());
 		
 		if (!dstFilePath.toAbsolutePath().startsWith(dstDirPath.toAbsolutePath())) {
 			throw new Exception("ZipSlipAttack detected: " + zipFsPath.toString());

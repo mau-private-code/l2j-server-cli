@@ -81,7 +81,7 @@ public class DatabaseInstallCommand extends AbstractCommand {
 			return;
 		}
 		
-		final AbstractDatabaseDAO databaseDAO = databaseDAO();
+		final var databaseDAO = databaseDAO();
 		
 		try {
 			if (mode == FULL) {

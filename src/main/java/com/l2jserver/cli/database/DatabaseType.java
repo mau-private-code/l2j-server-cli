@@ -64,7 +64,7 @@ public enum DatabaseType {
 	}
 	
 	public static DatabaseType getType(String url) {
-		for (DatabaseType databaseType : DatabaseType.values()) {
+		for (var databaseType : DatabaseType.values()) {
 			if ((url != null) && url.startsWith("jdbc:" + databaseType.jdbcPrefix)) {
 				return databaseType;
 			}

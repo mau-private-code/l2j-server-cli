@@ -48,7 +48,6 @@ import java.net.UnknownHostException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.NoSuchElementException;
-import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 import javax.swing.ImageIcon;
@@ -106,24 +105,24 @@ public class ConfigUserInterface extends JFrame implements ActionListener {
 		fileChooser.setFileSelectionMode(DIRECTORIES_ONLY);
 		fileChooser.setCurrentDirectory(new File("."));
 		
-		GridBagConstraints cons = new GridBagConstraints();
+		var cons = new GridBagConstraints();
 		cons.fill = HORIZONTAL;
 		cons.gridx = 0;
 		cons.gridy = 0;
 		cons.weighty = 0;
 		cons.weightx = 1;
 		
-		JMenuBar menubar = new JMenuBar();
+		var menubar = new JMenuBar();
 		
-		JMenu fileMenu = new JMenu("File");
-		JMenu helpMenu = new JMenu("Help");
+		var fileMenu = new JMenu("File");
+		var helpMenu = new JMenu("Help");
 		
-		JMenuItem exitItem = new JMenuItem("Exit");
+		var exitItem = new JMenuItem("Exit");
 		exitItem.setActionCommand("exit");
 		exitItem.addActionListener(this);
 		fileMenu.add(exitItem);
 		
-		JMenuItem aboutItem = new JMenuItem("About");
+		var aboutItem = new JMenuItem("About");
 		aboutItem.setIcon(new ImageIcon(getClass().getResource(IMAGE_PATH + "help.png")));
 		aboutItem.setActionCommand("about");
 		aboutItem.addActionListener(this);
@@ -134,7 +133,7 @@ public class ConfigUserInterface extends JFrame implements ActionListener {
 		
 		setJMenuBar(menubar);
 		
-		JToolBar toolBar = new JToolBar();
+		var toolBar = new JToolBar();
 		toolBar.setFloatable(false);
 		toolBar.setRollover(true);
 		toolBar.add(createToolButton("disk.png", "Save", "save"));
@@ -149,7 +148,7 @@ public class ConfigUserInterface extends JFrame implements ActionListener {
 	}
 	
 	private JButton createToolButton(String image, String text, String action) {
-		JButton button = new JButton(text, new ImageIcon(getClass().getResource(IMAGE_PATH + image)));
+		var button = new JButton(text, new ImageIcon(getClass().getResource(IMAGE_PATH + image)));
 		button.setActionCommand(action);
 		button.addActionListener(this);
 		return button;
@@ -160,7 +159,7 @@ public class ConfigUserInterface extends JFrame implements ActionListener {
 		ToolTipManager.sharedInstance().setInitialDelay(0);
 		ToolTipManager.sharedInstance().setReshowDelay(0);
 		
-		GridBagConstraints cons = new GridBagConstraints();
+		var cons = new GridBagConstraints();
 		cons.fill = NONE;
 		cons.anchor = FIRST_LINE_START;
 		cons.insets = new Insets(2, 2, 2, 2);
@@ -183,8 +182,8 @@ public class ConfigUserInterface extends JFrame implements ActionListener {
 				
 				cons.gridx = 0;
 				
-				JLabel keyLabel = new JLabel(cp.getDisplayName() + ':', new ImageIcon(getClass().getResource(IMAGE_PATH + "help.png")), SwingConstants.LEFT);
-				String comments = "<b>" + cp.getName() + ":</b><br>" + cp.getComments();
+				var keyLabel = new JLabel(cp.getDisplayName() + ':', new ImageIcon(getClass().getResource(IMAGE_PATH + "help.png")), SwingConstants.LEFT);
+				var comments = "<b>" + cp.getName() + ":</b><br>" + cp.getComments();
 				comments = comments.replace(EOL, "<br>");
 				comments = "<html>" + comments + "</html>";
 				keyLabel.setToolTipText(comments);
@@ -192,7 +191,7 @@ public class ConfigUserInterface extends JFrame implements ActionListener {
 				panel.add(keyLabel, cons);
 				cons.gridx++;
 				
-				JComponent valueComponent = cp.getValueComponent();
+				var valueComponent = cp.getValueComponent();
 				valueComponent.setToolTipText(comments);
 				cons.weightx = 1;
 				panel.add(valueComponent, cons);
@@ -213,8 +212,8 @@ public class ConfigUserInterface extends JFrame implements ActionListener {
 			return;
 		}
 		
-		final File configsDir = fileChooser.getSelectedFile();
-		final File[] files = configsDir.listFiles();
+		final var configsDir = fileChooser.getSelectedFile();
+		final var files = configsDir.listFiles();
 		if (files == null) {
 			JOptionPane.showMessageDialog(ConfigUserInterface.this, "Error reading " + "config", "Error", ERROR_MESSAGE);
 			return;
@@ -233,12 +232,12 @@ public class ConfigUserInterface extends JFrame implements ActionListener {
 	}
 	
 	private void parsePropertiesFile(File file) throws IOException {
-		try (FileInputStream fis = new FileInputStream(file);
-			InputStreamReader isr = new InputStreamReader(fis);
-			LineNumberReader lnr = new LineNumberReader(isr)) {
+		try (var fis = new FileInputStream(file);
+			var isr = new InputStreamReader(fis);
+			var lnr = new LineNumberReader(isr)) {
 			String line;
-			StringBuilder commentBuffer = new StringBuilder();
-			ConfigFile cf = new ConfigFile(file);
+			var commentBuffer = new StringBuilder();
+			var cf = new ConfigFile(file);
 			while ((line = lnr.readLine()) != null) {
 				line = line.trim();
 				if (line.isEmpty()) {
@@ -253,9 +252,9 @@ public class ConfigUserInterface extends JFrame implements ActionListener {
 					}
 					commentBuffer.append(line.substring(1));
 				} else if (line.indexOf('=') >= 0) {
-					String[] kv = line.split("=", 2);
-					String key = kv[0].trim();
-					StringBuilder value = new StringBuilder();
+					var kv = line.split("=", 2);
+					var key = kv[0].trim();
+					var value = new StringBuilder();
 					if (kv.length > 1) {
 						value.append(kv[1].trim());
 					}
@@ -267,7 +266,7 @@ public class ConfigUserInterface extends JFrame implements ActionListener {
 						value.append(EOL + line);
 					}
 					
-					String comments = commentBuffer.toString();
+					var comments = commentBuffer.toString();
 					commentBuffer.setLength(0); // reset
 					
 					cf.addConfigProperty(key, parseValue(value.toString()), comments);
@@ -286,12 +285,12 @@ public class ConfigUserInterface extends JFrame implements ActionListener {
 			value = "127.0.0.1";
 		}
 		
-		String[] parts = value.split("\\.");
+		var parts = value.split("\\.");
 		if (parts.length == 4) {
-			boolean ok = true;
-			for (int i = 0; (i < 4) && ok; i++) {
+			var ok = true;
+			for (var i = 0; (i < 4) && ok; i++) {
 				try {
-					int parseInt = Integer.parseInt(parts[i]);
+					var parseInt = Integer.parseInt(parts[i]);
 					if ((parseInt < 0) || (parseInt > 255)) {
 						ok = false;
 					}
@@ -302,7 +301,7 @@ public class ConfigUserInterface extends JFrame implements ActionListener {
 			
 			if (ok) {
 				try {
-					InetAddress address = InetAddress.getByName(value);
+					var address = InetAddress.getByName(value);
 					return address;
 				} catch (UnknownHostException e) {
 					// ignore
@@ -320,7 +319,7 @@ public class ConfigUserInterface extends JFrame implements ActionListener {
 		
 		public ConfigFile(File file) {
 			_file = file;
-			int lastIndex = file.getName().lastIndexOf('.');
+			var lastIndex = file.getName().lastIndexOf('.');
 			setName(file.getName().substring(0, lastIndex));
 		}
 		
@@ -349,9 +348,9 @@ public class ConfigUserInterface extends JFrame implements ActionListener {
 		}
 		
 		public void save() throws IOException {
-			try (FileOutputStream fos = new FileOutputStream(_file);
-				OutputStreamWriter osw = new OutputStreamWriter(fos);
-				BufferedWriter bufWriter = new BufferedWriter(osw)) {
+			try (var fos = new FileOutputStream(_file);
+				var osw = new OutputStreamWriter(fos);
+				var bufWriter = new BufferedWriter(osw)) {
 				for (ConfigComment cc : _configs) {
 					cc.save(bufWriter);
 				}
@@ -375,7 +374,7 @@ public class ConfigUserInterface extends JFrame implements ActionListener {
 			}
 			
 			public void save(Writer writer) throws IOException {
-				StringBuilder sb = new StringBuilder();
+				var sb = new StringBuilder();
 				sb.append('#');
 				sb.append(getComments().replace(EOL, EOL + "#"));
 				sb.append(EOL + EOL);
@@ -438,7 +437,7 @@ public class ConfigUserInterface extends JFrame implements ActionListener {
 				switch (getType()) {
 					case BOOLEAN:
 						boolean bool = (Boolean) getValue();
-						JCheckBox checkBox = new JCheckBox();
+						var checkBox = new JCheckBox();
 						checkBox.setSelected(bool);
 						return checkBox;
 					case IPv4:
@@ -447,11 +446,11 @@ public class ConfigUserInterface extends JFrame implements ActionListener {
 					case INTEGER:
 					case STRING:
 					default:
-						String val = getValue().toString();
-						JTextArea textArea = new JTextArea(val);
+						var val = getValue().toString();
+						var textArea = new JTextArea(val);
 						textArea.setFont(UIManager.getFont("TextField.font"));
-						int rows = 1;
-						for (int i = 0; i < val.length(); i++) {
+						var rows = 1;
+						for (var i = 0; i < val.length(); i++) {
 							if (val.charAt(i) == '\\') {
 								rows++;
 							}
@@ -476,7 +475,7 @@ public class ConfigUserInterface extends JFrame implements ActionListener {
 					throw new IllegalStateException("Unhandled component value");
 				}
 				
-				StringBuilder sb = new StringBuilder();
+				var sb = new StringBuilder();
 				sb.append('#');
 				sb.append(getComments().replace(EOL, EOL + "#"));
 				sb.append(EOL);
@@ -519,9 +518,9 @@ public class ConfigUserInterface extends JFrame implements ActionListener {
 	
 	@Override
 	public void actionPerformed(ActionEvent e) {
-		String cmd = e.getActionCommand();
+		var cmd = e.getActionCommand();
 		
-		StringBuilder errors = new StringBuilder();
+		var errors = new StringBuilder();
 		
 		if (cmd.equals("save")) {
 			for (ConfigFile cf : ConfigUserInterface.this.getConfigs()) {
@@ -560,10 +559,10 @@ public class ConfigUserInterface extends JFrame implements ActionListener {
 	 * @return Returns the configuration setting name in a human readable form.
 	 */
 	public static String unCamelize(final String keyName) {
-		Pattern p = Pattern.compile("\\p{Lu}");
-		Matcher m = p.matcher(keyName);
-		StringBuffer sb = new StringBuffer();
-		int last = 0;
+		var p = Pattern.compile("\\p{Lu}");
+		var m = p.matcher(keyName);
+		var sb = new StringBuffer();
+		var last = 0;
 		while (m.find()) {
 			if (m.start() != (last + 1)) {
 				m.appendReplacement(sb, " " + m.group());

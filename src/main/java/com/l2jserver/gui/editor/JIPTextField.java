@@ -73,7 +73,7 @@ public class JIPTextField extends JPanel implements FocusListener {
 		setLayout(new GridBagLayout());
 		_textFields = new JTextField[4];
 		
-		GridBagConstraints cons = new GridBagConstraints();
+		var cons = new GridBagConstraints();
 		cons.anchor = GridBagConstraints.PAGE_START;
 		cons.fill = GridBagConstraints.HORIZONTAL;
 		cons.insets = new Insets(1, 1, 1, 1);
@@ -81,16 +81,16 @@ public class JIPTextField extends JPanel implements FocusListener {
 		cons.gridy = 0;
 		
 		MaxLengthDocument previous = null;
-		String[] parts = textIp.split("\\.");
-		for (int i = 0; i < 4; i++) {
-			String str = parts[i];
+		var parts = textIp.split("\\.");
+		for (var i = 0; i < 4; i++) {
+			var str = parts[i];
 			if (i > 0) {
-				JLabel dot = new JLabel(".");
+				var dot = new JLabel(".");
 				cons.weightx = 0;
 				add(dot, cons);
 				cons.gridx++;
 			}
-			MaxLengthDocument maxDoc = new MaxLengthDocument(3);
+			var maxDoc = new MaxLengthDocument(3);
 			_textFields[i] = new JTextField(maxDoc, str, 3);
 			if (previous != null) {
 				previous.setNext(_textFields[i]);
@@ -121,8 +121,8 @@ public class JIPTextField extends JPanel implements FocusListener {
 	}
 	
 	public String getText() {
-		StringBuilder str = new StringBuilder();
-		for (int i = 0; i < 4; i++) {
+		var str = new StringBuilder();
+		for (var i = 0; i < 4; i++) {
 			if (_textFields[i].getText().length() == 0) {
 				str.append('0');
 			} else {
@@ -138,9 +138,9 @@ public class JIPTextField extends JPanel implements FocusListener {
 	
 	public void setText(String str) {
 		try {
-			InetAddress ip = InetAddress.getByName(str);
+			var ip = InetAddress.getByName(str);
 			byte b[] = ip.getAddress();
-			for (int i = 0; i < 4; i++) {
+			for (var i = 0; i < 4; i++) {
 				// byte always have a sign in Java, IP addresses aren't
 				if (b[i] >= 0) {
 					_textFields[i].setText(Byte.toString(b[i]));
@@ -152,7 +152,7 @@ public class JIPTextField extends JPanel implements FocusListener {
 		} catch (UnknownHostException ex) {
 		} catch (NullPointerException npe) {
 		}
-		for (int i = 0; i < 4; i++) {
+		for (var i = 0; i < 4; i++) {
 			_textFields[i].setText("");
 		}
 	}
@@ -167,7 +167,7 @@ public class JIPTextField extends JPanel implements FocusListener {
 	}
 	
 	public boolean isEmpty() {
-		for (int i = 0; i < 4; i++) {
+		for (var i = 0; i < 4; i++) {
 			if (!_textFields[i].getText().isEmpty()) {
 				return false;
 			}
@@ -176,7 +176,7 @@ public class JIPTextField extends JPanel implements FocusListener {
 	}
 	
 	public boolean isCorrect() {
-		for (int i = 0; i < 4; i++) {
+		for (var i = 0; i < 4; i++) {
 			if (_textFields[i].getText().length() == 0) {
 				return false;
 			}

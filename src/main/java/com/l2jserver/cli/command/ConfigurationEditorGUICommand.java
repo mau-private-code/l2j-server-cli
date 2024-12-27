@@ -42,7 +42,7 @@ public class ConfigurationEditorGUICommand extends AbstractCommand {
 		}
 		
 		SwingUtilities.invokeLater(() -> {
-			ConfigUserInterface cui = new ConfigUserInterface();
+			var cui = new ConfigUserInterface();
 			cui.setVisible(true);
 		});
 	}

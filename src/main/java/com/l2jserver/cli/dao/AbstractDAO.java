@@ -77,7 +77,7 @@ class AbstractDAO {
 	}
 	
 	public void executeSQLScript(File file) {
-		String line = "";
+		var line = "";
 		try (var con = getConnection(); //
 			var stmt = con.createStatement(); //
 			var scn = new Scanner(file)) {
@@ -201,8 +201,8 @@ class AbstractDAO {
 					
 					try (var desc = con.createStatement();
 						var dset = desc.executeQuery("SELECT * FROM " + rset.getString(1))) {
-						boolean isFirst = true;
-						int cnt = 0;
+						var isFirst = true;
+						var cnt = 0;
 						while (dset.next()) {
 							if ((cnt % 100) == 0) {
 								fws.println("INSERT INTO `" + rset.getString(1) + "` VALUES ");
@@ -211,8 +211,8 @@ class AbstractDAO {
 							}
 							
 							fws.print("\t(");
-							boolean isInFirst = true;
-							for (int i = 1; i <= dset.getMetaData().getColumnCount(); i++) {
+							var isInFirst = true;
+							for (var i = 1; i <= dset.getMetaData().getColumnCount(); i++) {
 								if (!isInFirst) {
 									fws.print(", ");
 								}
