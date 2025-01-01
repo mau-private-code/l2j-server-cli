@@ -1,5 +1,5 @@
 /*
- * Copyright © 2019-2022 L2J Server
+ * Copyright © 2019-2025 L2J Server
  *
  * This file is part of L2J Server.
  *
